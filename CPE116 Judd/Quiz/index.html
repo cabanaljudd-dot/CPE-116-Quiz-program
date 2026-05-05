@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Quiz and Examination System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-box">
+                <div class="logo">
+                    <h1>📚 QuizMaster</h1>
+                    <p>Online Quiz and Examination System</p>
+                </div>
+                
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" placeholder="Enter your username" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="userType">User Type</label>
+                        <select id="userType" required>
+                            <option value="">Select user type</option>
+                            <option value="student">Student</option>
+                            <option value="instructor">Instructor</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" aria-label="Login to QuizMaster" id="loginButton">Login</button>
+                </form>
+                
+                <p class="login-footer">Don't have an account? <a href="#" id="switchToSignup">Sign up here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div id="signupPage" class="page">
+        <div class="login-container">
+            <div class="login-box">
+                <div class="logo">
+                    <h1>📝 Sign Up</h1>
+                    <p>Create a new QuizMaster account</p>
+                </div>
+                <form id="signupForm" class="login-form">
+                    <div class="form-group">
+                        <label for="signupUsername">Username</label>
+                        <input type="text" id="signupUsername" placeholder="Enter username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" placeholder="Enter password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupUserType">User Type</label>
+                        <select id="signupUserType" required>
+                            <option value="">Select user type</option>
+                            <option value="student">Student</option>
+                            <option value="instructor">Instructor</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary" aria-label="Create a new account">Sign Up</button>
+                </form>
+                <p class="login-footer">Have an account? <a href="#" id="switchToLogin">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="ariaStatus" aria-live="polite" class="sr-only"></div>
+
+    <!-- Student Dashboard -->
+    <div id="studentDashboard" class="page">
+        <nav class="navbar">
+            <div class="navbar-container">
+                <h2>📚 QuizMaster</h2>
+                <div class="user-info">
+                    <span>Welcome, <strong id="studentName">John Doe</strong></span>
+                    <button class="btn-logout" data-action="logout" aria-label="Logout from student dashboard">Logout</button>
+                </div>
+            </div>
+        </nav>
+        
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Available Quizzes</h2>
+                <p>Select a quiz to begin</p>
+            </div>
+            
+            <div class="quiz-grid">
+                <div class="quiz-card">
+                    <div class="quiz-header">
+                        <h3>Mathematics Quiz</h3>
+                        <span class="difficulty hard">Hard</span>
+                    </div>
+                    <p class="quiz-description">Test your mathematical skills with 20 multiple-choice questions.</p>
+                    <div class="quiz-info">
+                        <span>⏱️ 30 minutes</span>
+                        <span>📝 20 questions</span>
+                    </div>
+                    <button class="btn-primary" data-action="start-quiz" data-quiz="math" aria-label="Start Mathematics Quiz">Start Quiz</button>
+                </div>
+
+                <div class="quiz-card">
+                    <div class="quiz-header">
+                        <h3>Science Quiz</h3>
+                        <span class="difficulty medium">Medium</span>
+                    </div>
+                    <p class="quiz-description">Explore fundamental concepts in physics and chemistry.</p>
+                    <div class="quiz-info">
+                        <span>⏱️ 25 minutes</span>
+                        <span>📝 15 questions</span>
+                    </div>
+                    <button class="btn-primary" data-action="start-quiz" data-quiz="science" aria-label="Start Science Quiz">Start Quiz</button>
+                </div>
+
+                <div class="quiz-card">
+                    <div class="quiz-header">
+                        <h3>English Literature</h3>
+                        <span class="difficulty easy">Easy</span>
+                    </div>
+                    <p class="quiz-description">Test your knowledge of classic literature and comprehension skills.</p>
+                    <div class="quiz-info">
+                        <span>⏱️ 20 minutes</span>
+                        <span>📝 10 questions</span>
+                    </div>
+                    <button class="btn-primary" data-action="start-quiz" data-quiz="english" aria-label="Start English Literature Quiz">Start Quiz</button>
+                </div>
+
+                <div class="quiz-card">
+                    <div class="quiz-header">
+                        <h3>Computer Networks</h3>
+                        <span class="difficulty hard">Hard</span>
+                    </div>
+                    <p class="quiz-description">Advanced concepts in networking, protocols, and communication.</p>
+                    <div class="quiz-info">
+                        <span>⏱️ 40 minutes</span>
+                        <span>📝  25 questions</span>
+                    </div>
+                    <button class="btn-primary" data-action="start-quiz" data-quiz="networks" aria-label="Start Computer Networks Quiz">Start Quiz</button>
+                </div>
+            </div>
+
+            <!-- Video Tutorials Section -->
+            <div class="tutorials-section">
+                <div class="dashboard-header">
+                    <h2>🎥 Video Tutorials</h2>
+                    <p>Watch educational videos for Computer Engineering courses</p>
+                </div>
+
+                <div class="tutorials-grid">
+                    <div class="tutorial-card">
+                        <div class="tutorial-header">
+                            <h3>Introduction to Computer Networks</h3>
+                            <span class="tutorial-duration">📺 15:30</span>
+                        </div>
+                        <p class="tutorial-description">Learn the basics of computer networking, including OSI model, TCP/IP protocols, and network topologies.</p>
+                        <div class="tutorial-tags">
+                            <span class="tag">Networks</span>
+                            <span class="tag">Fundamentals</span>
+                        </div>
+                        <button class="btn-secondary" data-action="watch-tutorial" data-tutorial="networks" aria-label="Watch Computer Networks Tutorial">Watch Tutorial</button>
+                    </div>
+
+                    <div class="tutorial-card">
+                        <div class="tutorial-header">
+                            <h3>Data Structures & Algorithms</h3>
+                            <span class="tutorial-duration">📺 22:45</span>
+                        </div>
+                        <p class="tutorial-description">Understanding arrays, linked lists, stacks, queues, trees, and sorting algorithms with practical examples.</p>
+                        <div class="tutorial-tags">
+                            <span class="tag">Programming</span>
+                            <span class="tag">Algorithms</span>
+                        </div>
+                        <button class="btn-secondary" data-action="watch-tutorial" data-tutorial="dsa" aria-label="Watch Data Structures and Algorithms Tutorial">Watch Tutorial</button>
+                    </div>
+
+                    <div class="tutorial-card">
+                        <div class="tutorial-header">
+                            <h3>Database Design & SQL</h3>
+                            <span class="tutorial-duration">📺 18:20</span>
+                        </div>
+                        <p class="tutorial-description">Learn database normalization, ER diagrams, SQL queries, joins, and database management systems.</p>
+                        <div class="tutorial-tags">
+                            <span class="tag">Database</span>
+                            <span class="tag">SQL</span>
+                        </div>
+                        <button class="btn-secondary" data-action="watch-tutorial" data-tutorial="database" aria-label="Watch Database Design Tutorial">Watch Tutorial</button>
+                    </div>
+
+                    <div class="tutorial-card">
+                        <div class="tutorial-header">
+                            <h3>Operating Systems Concepts</h3>
+                            <span class="tutorial-duration">📺 25:10</span>
+                        </div>
+                        <p class="tutorial-description">Explore process management, memory management, file systems, and scheduling algorithms in OS.</p>
+                        <div class="tutorial-tags">
+                            <span class="tag">OS</span>
+                            <span class="tag">Systems</span>
+                        </div>
+                        <button class="btn-secondary" data-action="watch-tutorial" data-tutorial="os" aria-label="Watch Operating Systems Tutorial">Watch Tutorial</button>
+                    </div>
+
+                    <div class="tutorial-card">
+                        <div class="tutorial-header">
+                            <h3>Web Development Fundamentals</h3>
+                            <span class="tutorial-duration">📺 20:15</span>
+                        </div>
+                        <p class="tutorial-description">HTML, CSS, JavaScript basics, and modern web development frameworks and tools.</p>
+                        <div class="tutorial-tags">
+                            <span class="tag">Web</span>
+                            <span class="tag">Frontend</span>
+                        </div>
+                        <button class="btn-secondary" data-action="watch-tutorial" data-tutorial="webdev" aria-label="Watch Web Development Tutorial">Watch Tutorial</button>
+                    </div>
+
+                    <div class="tutorial-card">
+                        <div class="tutorial-header">
+                            <h3>Computer Architecture</h3>
+                            <span class="tutorial-duration">📺 28:40</span>
+                        </div>
+                        <p class="tutorial-description">CPU architecture, memory hierarchy, I/O systems, and computer organization principles.</p>
+                        <div class="tutorial-tags">
+                            <span class="tag">Hardware</span>
+                            <span class="tag">Architecture</span>
+                        </div>
+                        <button class="btn-secondary" data-action="watch-tutorial" data-tutorial="architecture" aria-label="Watch Computer Architecture Tutorial">Watch Tutorial</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-actions">
+                <button class="btn-secondary" onclick="viewQuizHistory()" aria-label="View your quiz history">📊 View Quiz History</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Taking Page -->
+    <div id="quizPage" class="page">
+        <nav class="navbar">
+            <div class="navbar-container">
+                <h2>📚 QuizMaster - <span id="quizTitle">Mathematics Quiz</span></h2>
+                <div class="timer">
+                    <span>⏱️ Time Remaining: <strong id="timerDisplay">30:00</strong></span>
+                </div>
+            </div>
+        </nav>
+        
+        <div class="quiz-container">
+            <div class="quiz-sidebar">
+                <div class="progress-section">
+                    <h4>Progress</h4>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                    </div>
+                    <p id="progressText">1 of 20</p>
+                </div>
+                
+                <div class="question-nav">
+                    <h4>Questions</h4>
+                    <div class="question-buttons" id="questionButtons">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+                
+                <div class="quiz-stats">
+                    <p><strong>Total Questions:</strong> 20</p>
+                    <p><strong>Answered:</strong> <span id="answeredCount">0</span></p>
+                    <p><strong>Unanswered:</strong> <span id="unansweredCount">20</span></p>
+                </div>
+            </div>
+            
+            <div class="quiz-content">
+                <div class="question-container">
+                    <div class="question-header">
+                        <span class="question-number">Question <span id="currentQuestion">1</span> of 20</span>
+                    </div>
+                    
+                    <div class="question-text">
+                        <h3 id="questionText">What is the square root of 144?</h3>
+                    </div>
+                    
+                    <div class="options" id="optionsContainer">
+                        <label class="option">
+                            <input type="radio" name="answer" value="a">
+                            <span class="option-text">A) 10</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="answer" value="b">
+                            <span class="option-text">B) 12</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="answer" value="c">
+                            <span class="option-text">C) 14</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="answer" value="d">
+                            <span class="option-text">D) 16</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="quiz-navigation">
+                    <button class="btn-secondary" data-action="previous-question" aria-label="Previous question">← Previous</button>
+                    <button class="btn-primary" data-action="next-question" aria-label="Next question">Next →</button>
+                    <button class="btn-danger" data-action="submit-quiz" aria-label="Submit quiz">Submit Quiz</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Page -->
+    <div id="resultsPage" class="page">
+        <nav class="navbar">
+            <div class="navbar-container">
+                <h2>📚 QuizMaster</h2>
+            </div>
+        </nav>
+        
+        <div class="container">
+            <div class="results-container">
+                <div class="results-header">
+                    <h2>Quiz Completed!</h2>
+                    <p>Your results have been submitted successfully.</p>
+                </div>
+                
+                <div class="score-display">
+                    <div class="score-circle">
+                        <div class="score-value">85</div>
+                        <div class="score-label">Score (%)</div>
+                    </div>
+                    <div class="score-details">
+                        <div class="result-item">
+                            <span class="result-label">Correct Answers:</span>
+                            <span class="result-value" id="resultCorrect">0 out of 0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Wrong Answers:</span>
+                            <span class="result-value" id="resultWrong">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Performance:</span>
+                            <span class="result-value" id="resultPerformance">N/A</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="results-breakdown">
+                    <h3>Results Summary</h3>
+                    <table class="results-table">
+                        <tr>
+                            <th>Metric</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>Quiz Title</td>
+                            <td>Mathematics Quiz</td>
+                        </tr>
+                        <tr>
+                            <td>Total Questions</td>
+                            <td>20</td>
+                        </tr>
+                        <tr>
+                            <td>Correct Answers</td>
+                            <td>17</td>
+                        </tr>
+                        <tr>
+                            <td>Wrong Answers</td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <td>Final Score</td>
+                            <td><strong id="resultFinalScore">0%</strong></td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="results-actions">
+                    <button class="btn-primary" data-action="view-answers" aria-label="View quiz answers">View Answers</button>
+                    <button class="btn-secondary" data-action="back-student-dashboard" aria-label="Back to student dashboard">Back to Dashboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Answers Review Page -->
+    <div id="answersPage" class="page">
+        <nav class="navbar">
+            <div class="navbar-container">
+                <h2>📚 QuizMaster - Answer Review</h2>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div id="answersContainer" class="answers-container">
+                <!-- Answers will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz History Page -->
+    <div id="historyPage" class="page">
+        <nav class="navbar">
+            <div class="navbar-container">
+                <h2>📚 QuizMaster - Quiz History</h2>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div id="historyContainer" class="history-container">
+                <!-- History will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructor Dashboard -->
+    <div id="instructorDashboard" class="page">
+        <nav class="navbar">
+            <div class="navbar-container">
+                <h2>📚 QuizMaster - Instructor Panel</h2>
+                <div class="user-info">
+                    <span>Welcome, <strong id="instructorName">Dr. Smith</strong></span>
+                    <button class="btn-logout" data-action="logout" aria-label="Logout from instructor dashboard">Logout</button>
+                </div>
+            </div>
+        </nav>
+        
+        <div class="container">
+            <div class="instructor-header">
+                <h2>Quiz Management</h2>
+                    <button class="btn-primary" data-action="create-quiz" aria-label="Create new quiz">+ Create New Quiz</button>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">4</div>
+                    <div class="stat-label">Total Quizzes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">245</div>
+                    <div class="stat-label">Total Submissions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">78.5%</div>
+                    <div class="stat-label">Average Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">150</div>
+                    <div class="stat-label">Active Students</div>
+                </div>
+            </div>
+            
+            <div class="quizzes-table-section">
+                <h3>Your Quizzes</h3>
+                <table class="quizzes-table">
+                    <thead>
+                        <tr>
+                            <th>Quiz Title</th>
+                            <th>Questions</th>
+                            <th>Submissions</th>
+                            <th>Avg Score</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Mathematics Quiz</td>
+                            <td>20</td>
+                            <td>87</td>
+                            <td>82%</td>
+                            <td>Jan 15, 2026</td>
+                            <td>
+                                <button class="btn-small" data-action="view-results" data-quiz="math" aria-label="View math quiz results">Results</button>
+                                <button class="btn-small" data-action="edit-quiz" data-quiz="math" aria-label="Edit math quiz">Edit</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Science Quiz</td>
+                            <td>15</td>
+                            <td>76</td>
+                            <td>79%</td>
+                            <td>Jan 12, 2026</td>
+                            <td>
+                                <button class="btn-small" data-action="view-results" data-quiz="science" aria-label="View science quiz results">Results</button>
+                                <button class="btn-small" data-action="edit-quiz" data-quiz="science" aria-label="Edit science quiz">Edit</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>English Literature</td>
+                            <td>10</td>
+                            <td>62</td>
+                            <td>75%</td>
+                            <td>Jan 10, 2026</td>
+                            <td>
+                                <button class="btn-small" data-action="view-results" data-quiz="english" aria-label="View English literature quiz results">Results</button>
+                                <button class="btn-small" data-action="edit-quiz" data-quiz="english" aria-label="Edit English literature quiz">Edit</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Computer Networks</td>
+                            <td>25</td>
+                            <td>20</td>
+                            <td>81%</td>
+                            <td>Jan 20, 2026</td>
+                            <td>
+                                <button class="btn-small" data-action="view-results" data-quiz="networks" aria-label="View networks quiz results">Results</button>
+                                <button class="btn-small" data-action="edit-quiz" data-quiz="networks" aria-label="Edit networks quiz">Edit</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create/Edit Quiz Page -->
+    <div id="createQuizPage" class="page">
+        <nav class="navbar">
+            <div class="navbar-container">
+                <h2>📚 QuizMaster - Create Quiz</h2>
+            </div>
+        </nav>
+        
+        <div class="container">
+            <div class="create-quiz-container">
+                <div class="form-section">
+                    <h2>Quiz Details</h2>
+                    
+                    <div class="form-group">
+                        <label for="quizName">Quiz Title</label>
+                        <input type="text" id="quizName" placeholder="Enter quiz title" value="New Quiz">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="quizDescription">Description</label>
+                        <textarea id="quizDescription" placeholder="Enter quiz description" rows="4"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="quizDuration">Duration (minutes)</label>
+                            <input type="number" id="quizDuration" placeholder="30" value="30">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="passingScore">Passing Score (%)</label>
+                            <input type="number" id="passingScore" placeholder="60" value="60" min="0" max="100">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="quizDifficulty">Difficulty Level</label>
+                        <select id="quizDifficulty">
+                            <option value="easy">Easy</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="questions-section">
+                    <h2>Questions</h2>
+                    
+                    <div class="questions-list" id="questionsList">
+                        <div class="question-item">
+                            <div class="question-item-header">
+                                <span>Question 1</span>
+                                <button class="btn-small btn-danger" onclick="removeQuestion(1)">Remove</button>
+                            </div>
+                            <div class="question-item-content">
+                                <input type="text" placeholder="Enter question text" class="question-input" value="What is the capital of France?">
+                                <div class="options-list">
+                                    <div class="option-item">
+                                        <input type="radio" name="correct1" value="a">
+                                        <input type="text" placeholder="Option A" value="Paris" class="option-input">
+                                    </div>
+                                    <div class="option-item">
+                                        <input type="radio" name="correct1" value="b">
+                                        <input type="text" placeholder="Option B" value="London" class="option-input">
+                                    </div>
+                                    <div class="option-item">
+                                        <input type="radio" name="correct1" value="c">
+                                        <input type="text" placeholder="Option C" value="Berlin" class="option-input">
+                                    </div>
+                                    <div class="option-item">
+                                        <input type="radio" name="correct1" value="d">
+                                        <input type="text" placeholder="Option D" value="Madrid" class="option-input">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-secondary" onclick="addQuestion()">+ Add Question</button>
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn-primary" onclick="saveQuiz()">Save Quiz</button>
+                    <button class="btn-secondary" onclick="goToInstructorDashboard()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Analytics Page -->
+    <div id="analyticsPage" class="page">
+        <nav class="navbar">
+            <div class="navbar-container">
+                <h2>📚 QuizMaster - Results Analytics</h2>
+            </div>
+        </nav>
+        
+        <div class="container">
+            <div class="analytics-container">
+                <h2>Quiz Results: Mathematics Quiz</h2>
+                
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Overall Statistics</h3>
+                        <div class="stat-item">
+                            <span>Total Submissions:</span>
+                            <strong>87</strong>
+                        </div>
+                        <div class="stat-item">
+                            <span>Average Score:</span>
+                            <strong>82%</strong>
+                        </div>
+                        <div class="stat-item">
+                            <span>Highest Score:</span>
+                            <strong>100%</strong>
+                        </div>
+                        <div class="stat-item">
+                            <span>Lowest Score:</span>
+                            <strong>45%</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Performance Distribution</h3>
+                        <div class="stat-item">
+                            <span>Excellent (90-100%):</span>
+                            <strong>35 students</strong>
+                        </div>
+                        <div class="stat-item">
+                            <span>Good (80-89%):</span>
+                            <strong>28 students</strong>
+                        </div>
+                        <div class="stat-item">
+                            <span>Average (70-79%):</span>
+                            <strong>18 students</strong>
+                        </div>
+                        <div class="stat-item">
+                            <span>Below Average (60-69%):</span>
+                            <strong>6 students</strong>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="results-list-section">
+                    <h3>Student Submissions</h3>
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Email</th>
+                                <th>Score</th>
+                                <th>Correct/Total</th>
+                                <th>Time Taken</th>
+                                <th>Submission Date</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>John Doe</td>
+                                <td>john.doe@email.com</td>
+                                <td><strong class="score-good">92%</strong></td>
+                                <td>18/20</td>
+                                <td>22:30</td>
+                                <td>Jan 25, 2026</td>
+                                <td><button class="btn-small">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>Jane Smith</td>
+                                <td>jane.smith@email.com</td>
+                                <td><strong class="score-good">88%</strong></td>
+                                <td>17/20</td>
+                                <td>25:15</td>
+                                <td>Jan 25, 2026</td>
+                                <td><button class="btn-small">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>Mike Johnson</td>
+                                <td>mike.j@email.com</td>
+                                <td><strong class="score-average">75%</strong></td>
+                                <td>15/20</td>
+                                <td>28:45</td>
+                                <td>Jan 24, 2026</td>
+                                <td><button class="btn-small">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>Emily Brown</td>
+                                <td>emily.b@email.com</td>
+                                <td><strong class="score-good">85%</strong></td>
+                                <td>17/20</td>
+                                <td>20:10</td>
+                                <td>Jan 24, 2026</td>
+                                <td><button class="btn-small">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>David Wilson</td>
+                                <td>david.w@email.com</td>
+                                <td><strong class="score-poor">62%</strong></td>
+                                <td>12/20</td>
+                                <td>29:50</td>
+                                <td>Jan 23, 2026</td>
+                                <td><button class="btn-small">View</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Tutorial Page -->
+    <div id="tutorialPage" class="page">
+        <nav class="navbar">
+            <div class="navbar-container">
+                <h2>📚 QuizMaster - <span id="tutorialTitle">Video Tutorial</span></h2>
+                <div class="user-info">
+                    <span>Welcome, <strong id="tutorialUserName">Student</strong></span>
+                    <button class="btn-logout" onclick="goToStudentDashboard()">← Back to Dashboard</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="tutorial-viewer">
+                <div class="tutorial-info">
+                    <h2 id="currentTutorialTitle">Tutorial Title</h2>
+                    <p id="currentTutorialDescription">Tutorial description will appear here.</p>
+                    <div class="tutorial-meta">
+                        <span id="tutorialDuration">Duration: 15:30</span>
+                        <div class="tutorial-tags" id="tutorialTags">
+                            <span class="tag">Tag1</span>
+                            <span class="tag">Tag2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-container">
+                    <div id="videoPlayer">
+                        <!-- Video content will be loaded here -->
+                        <div class="video-placeholder">
+                            <div class="video-icon">🎥</div>
+                            <p>Select a tutorial to start watching</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tutorial-navigation">
+                    <div class="tutorial-progress">
+                        <span id="tutorialProgress">Tutorial 1 of 6</span>
+                    </div>
+                    <button class="btn-secondary" onclick="previousTutorial()" aria-label="Go to previous tutorial">← Previous Tutorial</button>
+                    <button class="btn-primary" onclick="nextTutorial()" aria-label="Go to next tutorial">Next Tutorial →</button>
+                    <button class="btn-secondary" onclick="goToStudentDashboard()" aria-label="Return to student dashboard">Back to Dashboard</button>
+                </div>
+
+                <div class="related-tutorials">
+                    <h3>Related Tutorials</h3>
+                    <div class="related-grid" id="relatedTutorials">
+                        <!-- Related tutorials will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

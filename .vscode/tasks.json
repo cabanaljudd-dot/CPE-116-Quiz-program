@@ -1,0 +1,14 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "npm",
+			"script": "install",
+			"path": "CPE116 Judd",
+			"group": "clean",
+			"problemMatcher": [],
+			"label": "npm: install - CPE116 Judd",
+			"detail": "install dependencies from package"
+		}
+	]
+}
